@@ -1,5 +1,5 @@
 // Cole aqui a URL da implantação do Apps Script (termina em /exec).
-const API_URL = "COLE_A_URL_AQUI";
+const API_URL = "https://script.google.com/macros/s/AKfycbywM4Fg6ZsISP9WsNp4GfIzvGyfJ25lqC363DIh1emUPdlDN7YrzO662ccFBdwGPfR7XQ/exec";
 
 const STATUS = ["Pendente","Em separação","Em produção","Entregue","Cancelado"];
 const CAMPOS = ["solicitante","codigo","tinta","sayer","base","litros","contrato","op","semana","ealt","amostra","retrabalho","motivo","obs"];

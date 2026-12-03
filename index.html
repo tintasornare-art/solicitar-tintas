@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitação de Tinta</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1c2330;--mu:#667085;--bd:#d9dde5;--ac:#1f4e79}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--tx:#e8eaf0;--mu:#9aa3b2;--bd:#333a46;--ac:#6aa8e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,sans-serif;padding:20px}
+main{max-width:1000px;margin:auto}
+h1{margin:0 0 4px;font-size:24px}h2{font-size:17px;margin:0 0 12px}
+.mu{color:var(--mu)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-top:16px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+.w{grid-column:1/-1}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px;min-width:0}
+button{cursor:pointer}button.p{background:var(--ac);color:var(--card);border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.st{display:inline-block;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.s0{color:#b7791f}.s1{color:#3b82c4}.s2{color:#8b5cc7}.s3{color:#2f8f4e}.s4{color:#c0453b}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Solicitação de Tinta</h1>
+<div class="mu">Preencha o pedido e acompanhe o status abaixo.</div>
+
+<section>
+<form id="acesso"><label>Código de acesso<input id="chave" type="password" required></label><div class="w"><button class="p">Entrar</button></div></form>
+</section>
+
+<section>
+<h2>Novo pedido</h2>
+<form id="f">
+<label>Nome<input id="solicitante" required maxlength="80"></label>
+<label>Código da tinta<input id="codigo" list="cat" required maxlength="40" placeholder="ex.: 4309" autocomplete="off"></label>
+<datalist id="cat"></datalist>
+<label class="w">Tinta (preenchida pelo código)<input id="tinta" maxlength="200"></label>
+<label>Código Sayerlack<input id="sayer" maxlength="40"></label>
+<label>Base<input id="base" maxlength="40"></label>
+<label>Litros<input id="litros" type="number" min="0.01" step="0.01" required></label>
+<label>Contrato<input id="contrato" maxlength="80" placeholder="ex.: A01275"></label>
+<label>OP<input id="op" maxlength="60" placeholder="ex.: FF3550"></label>
+<label>Semana da programação<input id="semana" maxlength="40"></label>
+<label>EALT<input id="ealt" maxlength="60"></label>
+<label>Amostra<input id="amostra" maxlength="80"></label>
+<label>Retrabalho<input id="retrabalho" maxlength="80"></label>
+<label>Motivo<select id="motivo"><option>FALTANTE ESTOQUE</option><option>ACERTO DE TONALIDADE</option><option>DEVOLVIDO PARA QUALIDADE</option><option>OBRA</option><option>DETALHE A PARTE</option><option>OUTRO</option></select></label>
+<label class="w">Observação<textarea id="obs" rows="2" maxlength="500"></textarea></label>
+<div class="w"><button class="p" id="enviar" disabled>Enviar pedido</button> <span id="msg" role="status" class="mu"></span></div>
+</form>
+</section>
+
+<section>
+<h2>Pedidos e status</h2>
+<div class="bar">
+<select id="filtro" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+<button id="csv" hidden>Baixar CSV (Excel)</button>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Data</th><th>Tinta</th><th>Litros</th><th>Solicitante</th><th>Contrato / OP</th><th>Motivo / Obs.</th><th>Status</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<div id="vazio" class="mu"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
